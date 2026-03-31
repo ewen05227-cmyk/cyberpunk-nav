@@ -1,0 +1,54 @@
+:root {
+  --bg-color: #050509;
+  --main-cyan: #0ff;
+  --main-magenta: #ff00ff;
+  --dark-magenta: #440044;
+  --grid-color: rgba(0, 255, 255, 0.05);
+  --terminal-green: #0f0;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+body {
+  background-color: var(--bg-color);
+  color: #fff;
+  font-family: 'VT323', monospace;
+  text-transform: uppercase;
+  margin: 0;
+  background-image: linear-gradient(var(--grid-color) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.cybr-nav {
+  background-color: #000;
+  border-bottom: 2px solid var(--main-magenta);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 0 20px var(--dark-magenta);
+}
+
+.cybr-logo { font-size: 2.5rem; color: var(--main-cyan); text-shadow: 0 0 10px var(--main-cyan); font-weight: bold; }
+.cybr-links a { color: #fff; text-decoration: none; margin-left: 20px; font-size: 1.5rem; transition: 0.3s; }
+.cybr-links a:hover { color: var(--main-magenta); text-shadow: 0 0 10px var(--main-magenta); }
+
+.cybr-btn {
+  background: transparent;
+  border: 1px solid var(--main-cyan);
+  color: var(--main-cyan);
+  padding: 10px 20px;
+  font-family: 'VT323', monospace;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0,255,255,0.3);
+  transition: 0.2s;
+}
+.cybr-btn:hover { background: var(--main-cyan); color: #000; box-shadow: 0 0 20px var(--main-cyan); }
+
+.glitch { position: relative; color: white; }
+.glitch::before, .glitch::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.glitch::before { left: 2px; text-shadow: -1px 0 var(--main-magenta); animation: glitch 2s infinite linear alternate-reverse; }
+.glitch::after { left: -2px; text-shadow: -1px 0 var(--main-cyan); animation: glitch 3s infinite linear alternate-reverse; }
+@keyframes glitch { 0% { clip: rect(10px, 9999px, 5px, 0); } 100% { clip: rect(80px, 9999px, 100px, 0); } }

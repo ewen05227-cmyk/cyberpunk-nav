@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>系统接入中...</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh;">
+    <h1 class="glitch" data-text="NEO-KYOTO NETWORK" style="font-size: 5rem; color: var(--main-cyan); margin-bottom: 20px;">NEO-KYOTO NETWORK</h1>
+    
+    <div style="background: #000; padding: 20px; border: 1px solid var(--dark-magenta); width: 600px; color: var(--terminal-green); min-height: 200px; font-size: 1.5rem;">
+        <p>> 正在连接新极东城网关...</p>
+        <p id="typewriter"></p>
+    </div>
+
+    <a href="terminal.html" style="margin-top: 30px; text-decoration: none;">
+        <button class="cybr-btn" id="enter-btn" style="display: none;">[ 按此接入主终端 ]</button>
+    </a>
+
+    <script>
+        const text = [
+            "身份验证中...", "权限级别: 黑客 (Netrunner)", "绕过防火墙... [成功]",
+            "加载网络拓扑图...", ">>> 接入完成。欢迎回来。"
+        ];
+        let el = document.getElementById('typewriter'), line = 0, char = 0;
+        function type() {
+            if (line < text.length) {
+                if (char < text[line].length) { el.innerHTML += text[line].charAt(char); char++; setTimeout(type, 30); }
+                else { el.innerHTML += '<br>'; char = 0; line++; setTimeout(type, 400); }
+            } else { document.getElementById('enter-btn').style.display = 'block'; }
+        }
+        window.onload = setTimeout(type, 800);
+    </script>
+</body>
+</html>

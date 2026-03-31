@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>核心终端</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="cybr-nav">
+        <div class="cybr-logo">NK_PRO</div>
+        <div class="cybr-links">
+            <a href="index.html">重启</a>
+            <a href="terminal.html" style="color: var(--main-magenta);">终端</a>
+            <a href="blackmarket.html">黑市</a>
+            <a href="database.html">档案</a>
+        </div>
+    </nav>
+
+    <div style="background: #000; border: 2px solid var(--dark-magenta); width: 800px; margin: 50px auto; padding: 20px; height: 500px; display: flex; flex-direction: column;">
+        <h2 style="color: var(--main-cyan); border-bottom: 1px solid #444; padding-bottom: 10px; margin-top: 0;">核心控制台 v2.0</h2>
+        <div id="output" style="color: var(--terminal-green); flex-grow: 1; overflow-y: auto; font-size: 1.5rem; margin-bottom: 10px;">
+            <p>> 输入 'help' 查看指令。</p>
+        </div>
+        <div style="display: flex; color: var(--terminal-green); font-size: 1.5rem;">
+            <span>GUEST@NK-NET:~$ &nbsp;</span>
+            <input type="text" id="input" autofocus style="background: transparent; border: none; color: var(--terminal-green); outline: none; flex-grow: 1; font-family: 'VT323'; font-size: 1.5rem;">
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('input');
+        const output = document.getElementById('output');
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                let cmd = input.value.trim().toLowerCase();
+                output.innerHTML += `<p style="color: #666;">> ${cmd}</p>`;
+                let res = "";
+                if (cmd === 'help') res = "指令: scan (扫描网络) | status (系统状态) | clear (清屏)";
+                else if (cmd === 'scan') res = "<span style='color:#f0f'>发现加密数据...请前往[档案]页面查看。</span>";
+                else if (cmd === 'status') res = "状态: 隐匿模式 <br> IP: [已隐藏]";
+                else if (cmd === 'clear') { output.innerHTML = ""; input.value = ''; return; }
+                else if (cmd !== '') res = `<span style='color:red'>未知指令: ${cmd}</span>`;
+                
+                output.innerHTML += `<p>${res}</p>`;
+                output.scrollTop = output.scrollHeight;
+                input.value = '';
+            }
+        });
+    </script>
+</body>
+</html>
